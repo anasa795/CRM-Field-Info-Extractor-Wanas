@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM Field Information Extractor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Field Information Extractor</h1>
+    
+    <div class="instructions">
+      <h3>Usage Instructions:</h3>
+      <ol>
+        <li>Open <strong>Dynamics 365 CRM</strong> in a separate tab</li>
+        <li>Navigate to a record or form within the system</li>
+        <li>Return to this extension and enter the entity and field names</li>
+        <li>Click on "Retrieve Information"</li>
+      </ol>
+    </div>
+    
+    <div class="input-section">
+      <div class="input-group">
+        <label for="entityLogicalName">Entity Logical Name:</label>
+        <input type="text" id="entityLogicalName" placeholder="Enter entity name (e.g., account, contact)" >
+        <div class="input-example">Examples: account, contact, lead, opportunity</div>
+      </div>
+      
+      <div class="input-group">
+        <label for="fieldLogicalName">Field Logical Name:</label>
+        <input type="text" id="fieldLogicalName" placeholder="Enter field name" >
+        <div class="input-example">Examples: name, emailaddress1, telephone1</div>
+      </div>
+      
+      <button id="getInfoBtn">Retrieve Information</button>
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Retrieving data...</span>
+      </div>
+      
+      <div id="result" class="result hidden">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="metadata">Metadata</button>
+          <button class="tab-btn" data-tab="workflows">Workflows</button>
+          <button class="tab-btn" data-tab="businessRules">Business Rules</button>
+          <button class="tab-btn" data-tab="security">Security Field</button>
+          <button class="tab-btn" data-tab="scripts">Scripts</button>
+          <button class="tab-btn" data-tab="SDK">SDK</button>
+        </div>
+        
+        <div class="tab-content">
+          <div id="metadata" class="tab-pane active">
+            <h3>Field Metadata</h3>
+            <pre id="metadataContent"></pre>
+          </div>
+          
+          <div id="workflows" class="tab-pane">
+            <h3>Associated Workflows</h3>
+            <div id="workflowsContent"></div>
+          </div>
+          
+          <div id="businessRules" class="tab-pane">
+              <h3>Associated Business Rules</h3>
+              <div id="businessRulesContent"></div>
+            </div>
+  
+          <div id="security" class="tab-pane">
+            <h3>Security Settings</h3>
+            <div id="securityContent"></div>
+          </div>
+          
+          <div id="scripts" class="tab-pane">
+            <h3>Associated Scripts</h3>
+            <div id="scriptsContent"></div>
+          </div>
+  
+          <div class="tab-pane" id="SDK">
+              <h3>SDK Message Processing Steps</h3>
+              <div id="SDKContent"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="error" class="error hidden">
+        <h3>Error Occurred</h3>
+        <p id="errorMessage"></p>
+        <div class="troubleshooting">
+          <h4>Troubleshooting:</h4>
+          <ul>
+            <li>Make sure you are on the correct Dynamics 365 CRM page</li>
+            <li>Check that you have sufficient permissions to access the data</li>
+            <li>Verify the entity and field names are correct</li>
+            <li>Try <button id="retryBtn" class="retry-btn">Retry</button></li>
+          </ul>
+        </div>
+      </div>
+      <!-- <div class="quick-actions">
+        <h4>Quick Actions:</h4>
+        <button id="openCrmBtn">Open Dynamics 365 CRM</button>
+        <button id="reloadPageBtn">Reload Active Page</button>
+      </div> -->
+    </div>
+    
+    <div id="connectionTest" class="connection-test">
+      <h3>CRM Connection Test</h3>
+      <div class="test-results">
+        <div class="test-item">
+          <span class="test-label">Active Page:</span>
+          <span id="activePageResult" class="test-result">Checking...</span>
+        </div>
+        <div class="test-item">
+          <span class="test-label">Xrm Library:</span>
+          <span id="xrmLibraryResult" class="test-result">Checking...</span>
+        </div>
+        <div class="test-item">
+          <span class="test-label">API Connection:</span>
+          <span id="apiConnectionResult" class="test-result">Checking...</span>
+        </div>
+      </div>
+    </div>
+    
+
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 700px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    color: #333;
+    direction: ltr;
+  }
+  
+  .container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  h1 {
+    text-align: center;
+    color: #005ba6;
+    margin-top: 0;
+    border-bottom: 2px solid #005ba6;
+    padding-bottom: 10px;
+  }
+  
+  .instructions {
+    background-color: #e8f4fd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .instructions h3 {
+    margin-top: 0;
+    color: #005ba6;
+  }
+  
+  .instructions ol {
+    margin: 10px 0;
+    padding-right: 20px;
+  }
+  
+  .instructions li {
+    margin-bottom: 8px;
+  }
+  
+  .input-section {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #444;
+  }
+  
+  input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+  
+  input:focus {
+    border-color: #005ba6;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 91, 166, 0.3);
+  }
+  
+  .input-example {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+  }
+  
+  button {
+    background-color: #005ba6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+  
+  button:hover {
+    background-color: #004280;
+  }
+  
+  button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+  
+  .quick-actions {
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+  }
+  
+  .quick-actions h4 {
+    margin-top: 0;
+    color: #005ba6;
+  }
+  
+  .quick-actions button {
+    background-color: #6c757d;
+    width: auto;
+    display: inline-block;
+    margin-right: 10px;
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+  
+  .quick-actions button:hover {
+    background-color: #5a6268;
+  }
+  
+  .connection-test {
+    background-color: #e8f4fd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .connection-test h3 {
+    margin-top: 0;
+    color: #005ba6;
+  }
+  
+  .test-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 8px;
+    background-color: white;
+    border-radius: 4px;
+  }
+  
+  .test-label {
+    font-weight: bold;
+  }
+  
+  .test-result {
+    font-weight: normal;
+  }
+  
+  .test-result.success {
+    color: #2e7d32;
+    font-weight: bold;
+  }
+  
+  .test-result.failure {
+    color: #c62828;
+    font-weight: bold;
+  }
+  
+  .test-result.warning {
+    color: #ed6c02;
+    font-weight: bold;
+  }
+  
+  .loading {
+    text-align: center;
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+  }
+  
+  .spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #005ba6;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .result {
+    margin-top: 20px;
+  }
+  
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+  }
+  
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    width: auto;
+    flex: 1;
+  }
+  
+  .tab-btn.active {
+    color: #005ba6;
+    border-bottom-color: #005ba6;
+  }
+  
+  .tab-pane {
+    display: none;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .tab-pane.active {
+    display: block;
+  }
+  
+  .tab-pane h3 {
+    margin-top: 0;
+    color: #005ba6;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+  }
+  
+  pre {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 4px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  
+  .error {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+  }
+  
+  .error h3 {
+    margin-top: 0;
+  }
+  
+  .error p {
+    margin: 10px 0;
+    font-weight: bold;
+  }
+  
+  .troubleshooting {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ffcdd2;
+  }
+  
+  .troubleshooting h4 {
+    margin: 0 0 10px 0;
+    color: #c62828;
+  }
+  
+  .troubleshooting ul {
+    margin: 0;
+    padding-right: 20px;
+  }
+  
+  .troubleshooting li {
+    margin-bottom: 5px;
+  }
+  
+  .retry-btn {
+    background-color: #c62828;
+    padding: 5px 10px;
+    font-size: 12px;
+    width: auto;
+    display: inline;
+  }
+  
+  .retry-btn:hover {
+    background-color: #b71c1c;
+  }
+  
+  .card {
+    background-color: #f8f8f8;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #005ba6;
+  }
+  
+  .card h4 {
+    margin-top: 0;
+    color: #005ba6;
+  }
+  
+  .card p {
+    margin: 5px 0;
+  }
